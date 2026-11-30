@@ -274,16 +274,25 @@ ol, ul { margin: 0; padding: 0; }
    without the circle itself distorting. */
 .sun__frame {
   width: clamp(130px, 26vw, 200px); aspect-ratio: 1 / 1;
-  border-radius: 50%; overflow: hidden;
+  border-radius: 50%; overflow: hidden; position: relative;
   border: 3px solid var(--white);
   box-shadow: 0 0 0 1px var(--line), 0 10px 30px rgba(45, 37, 53, 0.1);
 }
+/* --zoom sizes the image rather than scaling it. transform: scale() would
+   enlarge the rasterised 194px element instead of sampling the source again,
+   which visibly softened the zoomed portrait next to the unzoomed one.
+   translate() alone moves without resampling, so it is safe here. */
 .sun__img {
-  display: block; width: 100%; height: 100%; object-fit: cover;
+  position: absolute; top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  /* the global img reset caps width at 100%, which would let the height zoom
+     while the width stayed put — squashing the frame instead of zooming it */
+  max-width: none;
+  width: calc(100% * var(--zoom, 1));
+  height: calc(100% * var(--zoom, 1));
+  object-fit: cover;
   /* Nudge this if a face sits high or low in its crop. */
   object-position: center 42%;
-  transform: scale(var(--zoom, 1));
-  transform-origin: center 45%;
 }
 .sun__name {
   font-family: var(--display); font-size: 1.15rem; margin: 0.9rem 0 0; color: var(--ink);
@@ -611,7 +620,7 @@ ol, ul { margin: 0; padding: 0; }
 .tl__photo { margin: 0 0 0.9rem; }
 .tl__photo[hidden] { display: none; }
 .tl__photo img {
-  width: 100%; max-width: 165px; aspect-ratio: 3 / 4; object-fit: cover;
+  width: 100%; max-width: 200px; aspect-ratio: 3 / 4; object-fit: cover;
   border: 5px solid var(--white); border-radius: 2px;
   box-shadow: 0 0 0 1px var(--line), 0 10px 26px rgba(45, 37, 53, 0.1);
 }
