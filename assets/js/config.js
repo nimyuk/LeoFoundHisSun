@@ -54,7 +54,13 @@ window.WEDDING_CONFIG = {
     entries: {
       name:      "entry.1970233859",  // Your full name
       email:     "entry.1989508418",  // Email address
-      party:     "entry.963267807",   // How many in your party
+      // This one is the question titled "Phone number" on the Google Form.
+      // The site has no phone field and sends the party size here instead,
+      // which is why that column in the spreadsheet fills up with numbers
+      // and names. The id is right; it is the question's TITLE that is
+      // wrong. Rename it in the Google Form to "How many of you are coming,
+      // and who?" and the spreadsheet reads correctly — no change here.
+      party:     "entry.963267807",
       attending: "entry.778911414",   // Will you attend?
       dietary:   "entry.1517357264",  // Dietary restrictions
       meal:      "",                  // no such question on the form
