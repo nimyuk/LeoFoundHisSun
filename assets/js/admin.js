@@ -553,16 +553,11 @@
     state.rows = rows.slice(1);
 
     // Re-detecting on every refresh would throw away a mapping that was
-    // corrected by hand, so a saved one is reused whenever it still fits the
-    // columns that arrived.
-    var saved = null;
-    try { saved = JSON.parse(localStorage.getItem(MAP_KEY) || "null"); } catch (e) { saved = null; }
-
-    var fits = saved && typeof saved === "object" && Object.keys(saved).every(function (k) {
-      return saved[k] === undefined || saved[k] < state.headers.length;
-    });
-
-    state.map = fits ? saved : detectColumns(state.headers);
+    // corrected by hand, so a saved one is reused — but only when it was
+    // made for exactly these columns. Renaming a question or adding one to
+    // the form changes the header row, and a mapping from before that
+    // points at the wrong columns while still looking perfectly valid.
+    state.map = readSavedMap(state.headers) || detectColumns(state.headers);
 
     if (state.map.name === undefined && state.map.attending === undefined) {
       loadError(
@@ -580,6 +575,22 @@
     return true;
   }
 
+  // Returns a saved mapping only if it was made for this exact header row.
+  // Anything else — a different sheet, a renamed or added question, or a
+  // mapping saved before headers were recorded — re-detects instead, since a
+  // mapping that is silently wrong is worse than one you may have to correct.
+  function readSavedMap(headers) {
+    var saved = null;
+    try { saved = JSON.parse(localStorage.getItem(MAP_KEY) || "null"); } catch (e) { return null; }
+    if (!saved || typeof saved !== "object" || !saved.map || !saved.headers) return null;
+    if (saved.headers.join("\u0000") !== headers.join("\u0000")) return null;
+
+    var inRange = Object.keys(saved.map).every(function (k) {
+      return saved.map[k] === undefined || saved.map[k] < headers.length;
+    });
+    return inRange ? saved.map : null;
+  }
+
   function persistIfWanted(rawText) {
     var remember = $("rememberData").checked;
     try {
@@ -589,7 +600,7 @@
         return;
       }
       if (rawText) localStorage.setItem(DATA_KEY, rawText);
-      localStorage.setItem(MAP_KEY, JSON.stringify(state.map));
+      localStorage.setItem(MAP_KEY, JSON.stringify({ map: state.map, headers: state.headers }));
     } catch (e) {
       // Storage full or blocked — the dashboard still works for this session.
     }
@@ -609,16 +620,8 @@
     if (!saved) return;
 
     $("rememberData").checked = true;
-    if (!ingest(saved, false)) return;
-
-    try {
-      var savedMap = JSON.parse(localStorage.getItem(MAP_KEY) || "null");
-      if (savedMap && typeof savedMap === "object") {
-        state.map = savedMap;
-        renderMapping();
-        refresh();
-      }
-    } catch (e) { /* fall back to auto-detection */ }
+    // ingest() already applies a saved mapping when it fits these columns.
+    ingest(saved, false);
   }
 
   /* =====================================================================
