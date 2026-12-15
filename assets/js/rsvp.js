@@ -62,7 +62,10 @@
   var yesLabel = form.attendingYes || "Joyfully accepts";
   var noLabel = form.attendingNo || "Regretfully declines";
 
-  function addChoice(host, name, value, label) {
+  // Each choice is a whole card: a title, and a quieter line under it. The
+  // radio stays a real radio — form.css moves it out of sight rather than
+  // removing it, so keyboard and screen-reader behaviour is unchanged.
+  function addChoice(host, name, value, title, sub) {
     var wrap = document.createElement("label");
     wrap.className = "choice";
 
@@ -71,18 +74,27 @@
     input.name = name;
     input.value = value;
 
-    var text = document.createElement("span");
-    text.textContent = label;
+    var titleEl = document.createElement("span");
+    titleEl.className = "choice__title";
+    titleEl.textContent = title;
 
     wrap.appendChild(input);
-    wrap.appendChild(text);
+    wrap.appendChild(titleEl);
+
+    if (sub) {
+      var subEl = document.createElement("span");
+      subEl.className = "choice__sub";
+      subEl.textContent = sub;
+      wrap.appendChild(subEl);
+    }
+
     host.appendChild(wrap);
     return input;
   }
 
   var attendingHost = $("attendingChoices");
-  addChoice(attendingHost, "attending", yesLabel, "Joyfully accepts — we would not miss it");
-  addChoice(attendingHost, "attending", noLabel, "Regretfully declines — we cannot make it");
+  addChoice(attendingHost, "attending", yesLabel, "Joyfully accepts", "See you at Sweeney Barn!");
+  addChoice(attendingHost, "attending", noLabel, "Regretfully declines", "Celebrating from afar");
 
   var mealHost = $("mealChoices");
   var meals = Array.isArray(form.meals) ? form.meals : [];
@@ -316,7 +328,7 @@
       if (!sending) return;
       sending = false;
       submitBtn.disabled = false;
-      submitBtn.textContent = "Send our reply";
+      submitBtn.textContent = "Send RSVP";
       formError.textContent =
         "That did not go through — please check your connection and try again, " +
         "or email us and we will add you by hand.";
@@ -330,7 +342,7 @@
     clearTimeout(watchdog);
     sending = false;
     submitBtn.disabled = false;
-    submitBtn.textContent = "Send our reply";
+    submitBtn.textContent = "Send RSVP";
     showDone();
   });
 

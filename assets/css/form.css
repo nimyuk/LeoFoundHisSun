@@ -1,71 +1,174 @@
 /* ==========================================================================
-   RSVP form — rsvp.html
-   Builds on styles.css; only the form itself is described here.
+   RSVP page — rsvp.html
+   Builds on styles.css. Laid out as an invitation: a short header, a card of
+   essentials, then the form in a card of its own.
    ========================================================================== */
 
 .rsvppage .nav__menu a {
   font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase;
 }
-.rsvppage main { padding-bottom: clamp(3rem, 8vw, 5rem); }
 
 #gformSink { display: none; }
 
-/* --- Fields ------------------------------------------------------------ */
-.rsvpform[hidden], .formcard[hidden] { display: none; }
-.rsvpform { margin-top: 1rem; }
-
-.field {
-  margin: 0 0 2rem; padding: 0; border: 0;   /* resets <fieldset> too */
+/* --- The invitation header --------------------------------------------- */
+.invite {
+  text-align: center;
+  padding: clamp(3rem, 9vw, 5rem) 0 clamp(2.5rem, 7vw, 4rem);
+  background: linear-gradient(180deg, var(--lilac-tint) 0%, var(--lilac-pale) 60%, var(--white) 100%);
 }
+.invite__eyebrow {
+  font-size: 0.72rem; letter-spacing: 0.3em; text-transform: uppercase;
+  color: var(--accent); margin: 0 0 1rem;
+}
+.invite__title {
+  font-family: var(--display); font-weight: 500;
+  font-size: clamp(2.4rem, 8vw, 3.6rem); line-height: 1.1;
+  color: var(--ink); margin: 0 0 1.1rem;
+}
+.invite__lede {
+  font-size: 1.02rem; color: var(--ink-soft); line-height: 1.7;
+  max-width: 34ch; margin: 0 auto;
+}
+
+/* The stack of cards below the header. */
+.rsvpstack {
+  display: flex; flex-direction: column; gap: clamp(1.25rem, 4vw, 1.75rem);
+  padding-bottom: clamp(3.5rem, 9vw, 6rem);
+}
+
+/* --- Shared card shell -------------------------------------------------- */
+.essentials, .formpanel {
+  background: var(--white); border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: clamp(1.6rem, 5vw, 2.5rem);
+  box-shadow: 0 10px 30px rgba(45, 37, 53, 0.05);
+}
+.formpanel[hidden] { display: none; }
+
+/* --- The essentials card ------------------------------------------------ */
+.essentials { text-align: center; }
+
+.essentials__names {
+  font-family: var(--display); font-weight: 500;
+  font-size: clamp(1.8rem, 6vw, 2.3rem); color: var(--ink);
+  margin: 0 0 1.75rem;
+}
+.essentials__names .amp { color: var(--accent); font-style: italic; }
+
+.essentials__row { margin: 0 0 1.6rem; }
+.essentials__icon { display: block; color: var(--accent); margin: 0 auto 0.6rem; }
+.essentials__icon svg { width: 20px; height: 20px; display: block; margin-inline: auto; }
+
+.essentials__primary {
+  font-size: 1.02rem; font-weight: 500; color: var(--ink); margin: 0 0 0.2rem;
+}
+.essentials__secondary { font-size: 0.93rem; color: var(--ink-soft); margin: 0; }
+
+.essentials__link {
+  display: inline-block; margin-top: 0.5rem;
+  font-size: 0.87rem; letter-spacing: 0.06em; color: var(--violet);
+  text-decoration: none; border-bottom: 1px solid var(--lilac-mid); padding-bottom: 2px;
+}
+.essentials__link:hover { border-bottom-color: var(--violet); }
+
+.essentials__deadline {
+  margin: 1.75rem 0 0; padding-top: 1.5rem; border-top: 1px solid var(--line);
+  font-size: 0.95rem; color: var(--accent);
+}
+.essentials__deadline strong { font-weight: 500; }
+
+.essentials__foot { margin: 0.7rem 0 0; font-size: 0.87rem; color: var(--ink-soft); }
+
+/* --- The form card ------------------------------------------------------ */
+.formpanel__title {
+  font-family: var(--display); font-weight: 500;
+  font-size: clamp(1.8rem, 6vw, 2.2rem); color: var(--ink);
+  text-align: center; margin: 0 0 1.9rem;
+}
+
+.field { margin: 0 0 1.6rem; padding: 0; border: 0; }   /* resets <fieldset> too */
+
+/* A quiet sans label, so the serif is saved for the headings. */
 .field__label {
-  display: block; padding: 0;
-  font-family: var(--display); font-size: 1.2rem; color: var(--ink);
-  margin-bottom: 0.3rem;
+  display: block; padding: 0; margin-bottom: 0.55rem;
+  font-size: 0.95rem; font-weight: 500; color: var(--ink);
 }
-.req { color: var(--accent); font-family: var(--sans); font-size: 0.8rem; vertical-align: 2px; }
+.field__opt { font-weight: 300; color: var(--ink-soft); }
 
-.field__hint { font-size: 0.86rem; color: var(--ink-soft); margin: 0 0 0.7rem; }
+.field__hint { font-size: 0.84rem; color: var(--ink-soft); margin: 0.55rem 0 0; }
 
 .field__input {
   width: 100%; font: inherit; font-size: 1rem; color: var(--ink);
-  padding: 0.75rem 0.85rem;
-  background: var(--white); border: 1px solid var(--line); border-radius: var(--radius-sm);
-  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+  padding: 0.8rem 0.95rem;
+  background: var(--lilac-pale); border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
 }
+.field__input::placeholder { color: var(--ink-soft); opacity: 0.65; }
 .field__input:focus {
-  outline: none; border-color: var(--violet);
+  outline: none; background: var(--white); border-color: var(--violet);
   box-shadow: 0 0 0 3px rgba(107, 84, 148, 0.14);
 }
 .field__input--short { max-width: 7rem; }
-textarea.field__input { resize: vertical; min-height: 6rem; }
+textarea.field__input { resize: vertical; min-height: 5.5rem; }
 
-.field__input.is-invalid { border-color: var(--rose); }
-.field__error {
-  margin: 0.5rem 0 0; font-size: 0.85rem; color: var(--rose);
-}
+.field__input.is-invalid { border-color: var(--rose); background: var(--white); }
+.field__error { margin: 0.5rem 0 0; font-size: 0.85rem; color: var(--rose); }
 .field__error[hidden] { display: none; }
 
-/* --- Radio choices ----------------------------------------------------- */
-.choices { display: flex; flex-direction: column; gap: 0.6rem; }
+/* --- The attendance cards ----------------------------------------------
+   Big tap targets rather than radio dots. The input itself is still there
+   and still focusable — it is only moved out of sight, so the keyboard and
+   screen readers behave exactly as they would with a normal radio group.
+   ------------------------------------------------------------------------ */
+.choices { display: flex; flex-direction: column; gap: 0.75rem; }
 
 .choice {
-  display: flex; align-items: flex-start; gap: 0.7rem; cursor: pointer;
-  padding: 0.85rem 1rem;
+  position: relative; display: block; cursor: pointer; text-align: center;
+  padding: 1.1rem 1rem;
   border: 1px solid var(--line); border-radius: var(--radius-sm);
   background: var(--white);
-  transition: border-color 0.18s ease, background 0.18s ease;
+  transition: border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
 }
-.choice:hover { border-color: var(--lilac-mid); }
-.choice input { margin: 0.25rem 0 0; accent-color: var(--violet); flex-shrink: 0; }
-.choice span { font-size: 0.97rem; color: var(--ink); }
-.choice:has(input:checked) { border-color: var(--violet); background: var(--lilac-pale); }
-.choice:focus-within { box-shadow: 0 0 0 3px rgba(107, 84, 148, 0.14); }
+.choice input {
+  position: absolute; width: 1px; height: 1px; margin: 0;
+  opacity: 0; pointer-events: none;
+}
+.choice__title {
+  display: block; font-family: var(--display); font-weight: 500;
+  font-size: 1.3rem; line-height: 1.25; color: var(--ink);
+}
+.choice__sub {
+  display: block; margin-top: 0.2rem;
+  font-size: 0.86rem; color: var(--ink-soft);
+}
+.choice:hover { border-color: var(--lilac-mid); background: var(--lilac-pale); }
+.choice:has(input:checked) {
+  border-color: var(--violet); background: var(--lilac-pale);
+  box-shadow: inset 0 0 0 1px var(--violet);
+}
+/* The visually hidden radio cannot show a focus ring, so the card wears it. */
+.choice:has(input:focus-visible) {
+  outline: 2px solid var(--accent); outline-offset: 3px;
+}
 
-/* --- Submit ------------------------------------------------------------ */
-.formactions { margin-top: 2.5rem; }
-.formactions .btn { border: 0; font-family: inherit; cursor: pointer; }
-.formactions .btn[disabled] { opacity: 0.6; cursor: default; }
-.formactions__note { margin: 0.9rem 0 0; font-size: 0.83rem; color: var(--ink-soft); font-style: italic; }
+/* --- Submit ------------------------------------------------------------- */
+.btn--send {
+  display: block; width: 100%; margin-top: 2rem;
+  border: 0; font-family: inherit; cursor: pointer;
+  background: var(--violet); color: #fff;
+  border-radius: var(--radius-pill);
+  padding: 1.05rem 1.5rem;
+  font-size: 0.82rem; letter-spacing: 0.16em; text-transform: uppercase;
+  transition: background 0.22s ease, transform 0.22s ease;
+}
+.btn--send:hover { background: var(--violet-deep); transform: translateY(-1px); }
+.btn--send[disabled] { opacity: 0.6; cursor: default; transform: none; }
+
+.formactions__note {
+  margin: 0.9rem 0 0; text-align: center;
+  font-size: 0.82rem; color: var(--ink-soft); font-style: italic;
+}
 
 .formerror {
   margin: 1.5rem 0 0; padding: 0.85rem 1rem; border-radius: var(--radius-sm);
@@ -73,17 +176,12 @@ textarea.field__input { resize: vertical; min-height: 6rem; }
 }
 .formerror[hidden] { display: none; }
 
-/* --- Cards: not-ready, and thank-you ----------------------------------- */
-.formcard {
-  margin-top: 1rem; padding: clamp(1.75rem, 5vw, 2.5rem);
-  border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--lilac-pale);
-}
-.formcard h2 { font-size: 1.6rem; margin-bottom: 0.6rem; }
-.formcard p { color: var(--ink-soft); font-size: 0.97rem; max-width: 56ch; }
+/* --- Cards: not-ready, and thank-you ------------------------------------ */
+.formcard p { color: var(--ink-soft); font-size: 0.97rem; }
 .formcard p:last-child { margin-bottom: 0; }
 
 .formcard--done { text-align: center; }
-.formcard--done p { margin-inline: auto; }
+.formcard--done p { margin-inline: auto; max-width: 46ch; }
 .done__mark {
   width: 54px; height: 54px; margin: 0 auto 1.1rem; border-radius: 50%;
   background: var(--violet); color: #fff;
