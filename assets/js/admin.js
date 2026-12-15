@@ -171,6 +171,7 @@
     { key: "meal",      label: "Meal",        hints: ["meal", "entree", "entrée", "dinner choice", "main course", "food choice"] },
     { key: "dietary",   label: "Dietary",     hints: ["dietar", "allerg", "restriction", "intoleran"] },
     { key: "email",     label: "Email",       hints: ["email", "e-mail"] },
+    { key: "phone",     label: "Phone",       hints: ["phone", "mobile", "cell", "telephone"] },
     { key: "song",      label: "Song request",hints: ["song", "music", "playlist", "dance floor"] },
     { key: "note",      label: "Note",        hints: ["note", "message", "comment", "anything else", "well wish"] },
     { key: "timestamp", label: "Submitted",   hints: ["timestamp", "submitted", "date"] }
@@ -252,6 +253,7 @@
         meal: cell(row, "meal"),
         dietary: cell(row, "dietary"),
         email: cell(row, "email"),
+        phone: cell(row, "phone"),
         song: cell(row, "song"),
         note: cell(row, "note"),
         timestamp: cell(row, "timestamp")
@@ -387,6 +389,7 @@
     { key: "song",      label: "Song" },
     { key: "note",      label: "Note" },
     { key: "email",     label: "Email" },
+    { key: "phone",     label: "Phone" },
     { key: "timestamp", label: "Submitted" }
   ];
 

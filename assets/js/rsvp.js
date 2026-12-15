@@ -112,6 +112,7 @@
     meal: "mealField",
     dietary: "dietaryField",
     song: "songField",
+    phone: "phoneField",
     note: "noteField"
   };
 
@@ -125,6 +126,7 @@
 
   var hasEmail = !!(entries.email || "").trim();
   var hasParty = !!(entries.party || "").trim();
+  var hasPhone = !!(entries.phone || "").trim();
   var askNames = hasParty && form.askPartyNames !== false;
   $("partyNamesField").hidden = !askNames;
 
@@ -140,6 +142,10 @@
                      !$("dietaryField").hidden, !$("songField").hidden]
                     .some(Boolean);
     ifAttending.hidden = !isYes || !anyInside;
+
+    // Asked only of a yes, and only if the form has somewhere to put it.
+    var phoneField = $("phoneField");
+    if (phoneField) phoneField.hidden = !(isYes && hasPhone);
   }
 
   attendingHost.addEventListener("change", function () {
@@ -162,14 +168,14 @@
     if (input) input.classList.remove("is-invalid");
   }
 
-  ["name", "email", "party", "partyNames"].forEach(function (key) {
+  ["name", "email", "phone", "party", "partyNames"].forEach(function (key) {
     var input = $("f-" + key);
     if (input) input.addEventListener("input", function () { clearError(key); });
   });
 
   function validate() {
     var problems = [];
-    ["name", "email", "party", "partyNames", "attending"].forEach(clearError);
+    ["name", "email", "phone", "party", "partyNames", "attending"].forEach(clearError);
 
     if (!$("f-name").value.trim()) {
       setError("name", "Please tell us who is replying.");
@@ -188,6 +194,20 @@
     }
 
     var attending = document.querySelector('input[name="attending"]:checked');
+
+    if (hasPhone && attending && attending.value === yesLabel) {
+      var phone = $("f-phone").value.trim();
+      // Deliberately loose: guests write numbers every which way, and the
+      // only thing worth rejecting is something too short to be a number.
+      if (!phone) {
+        setError("phone", "We would like a number in case we need to reach you.");
+        problems.push("phone");
+      } else if (phone.replace(/\D/g, "").length < 10) {
+        setError("phone", "That looks too short — please include the area code.");
+        problems.push("phone");
+      }
+    }
+
     if (!attending) {
       setError("attending", "Please let us know either way.");
       problems.push("attending");
@@ -270,7 +290,8 @@
       if (!entryName) return;
 
       // A decline should not carry a party size or a meal with it.
-      if (!isYes && (key === "party" || key === "meal" || key === "dietary" || key === "song")) return;
+      if (!isYes && (key === "party" || key === "meal" || key === "dietary" ||
+                     key === "song" || key === "phone")) return;
 
       var value = fieldValue(key);
       if (!value) return;

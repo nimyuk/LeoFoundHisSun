@@ -15,8 +15,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="assets/css/styles.css?v=29">
-<link rel="stylesheet" href="assets/css/form.css?v=29">
+<link rel="stylesheet" href="assets/css/styles.css?v=30">
+<link rel="stylesheet" href="assets/css/form.css?v=30">
 </head>
 <body class="rsvppage">
 
@@ -191,6 +191,16 @@
       <p class="field__error" id="e-email" hidden></p>
     </div>
 
+    <!-- Only shown to a yes: rsvp.js reveals this alongside the party
+         questions. A decline never sees it and never sends one. -->
+    <div class="field" id="phoneField" hidden>
+      <label class="field__label" for="f-phone">Phone number</label>
+      <input class="field__input" type="tel" id="f-phone" name="phone"
+             placeholder="(703) 555-0123" autocomplete="tel" inputmode="tel">
+      <p class="field__hint">In case we need to reach you on the day.</p>
+      <p class="field__error" id="e-phone" hidden></p>
+    </div>
+
     <div class="field" id="noteField">
       <label class="field__label" for="f-note">
         Anything else we should know? <span class="field__opt">(optional)</span>
@@ -218,8 +228,8 @@
      and the guest stays on our site the whole time. -->
 <iframe name="gformSink" id="gformSink" title="Form submission target" hidden></iframe>
 
-<script src="assets/js/config.js?v=29"></script>
-<script src="assets/js/main.js?v=29"></script>
-<script src="assets/js/rsvp.js?v=29"></script>
+<script src="assets/js/config.js?v=30"></script>
+<script src="assets/js/main.js?v=30"></script>
+<script src="assets/js/rsvp.js?v=30"></script>
 </body>
 </html>
