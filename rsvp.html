@@ -15,12 +15,12 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="assets/css/styles.css?v=25">
-<link rel="stylesheet" href="assets/css/form.css?v=25">
+<link rel="stylesheet" href="assets/css/styles.css?v=26">
+<link rel="stylesheet" href="assets/css/form.css?v=26">
 </head>
 <body class="rsvppage">
 
-<a class="skip-link" href="#main">Skip to content</a>
+<a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
 
 <header class="nav" id="nav">
   <div class="nav__inner">
@@ -28,16 +28,17 @@
 
     <button class="nav__toggle" id="navToggle" aria-expanded="false" aria-controls="navMenu">
       <span class="nav__toggle-bars" aria-hidden="true"><i></i><i></i><i></i></span>
-      <span class="sr-only">Menu</span>
+      <span class="sr-only" data-i18n="nav.menu">Menu</span>
     </button>
 
     <nav class="nav__menu" id="navMenu" aria-label="Main">
-      <a href="story.html">Our Story</a>
-      <a href="schedule.html">Schedule</a>
-      <a href="venue.html">Venue</a>
-      <a href="honeymoon.html">Honeymoon</a>
-      <a href="faq.html">FAQ</a>
+      <a href="story.html" data-i18n="nav.story">Our Story</a>
+      <a href="schedule.html" data-i18n="nav.schedule">Schedule</a>
+      <a href="venue.html" data-i18n="nav.venue">Venue</a>
+      <a href="honeymoon.html" data-i18n="nav.honeymoon">Honeymoon</a>
+      <a href="faq.html" data-i18n="nav.faq">FAQ</a>
       <a class="nav__cta is-current" href="rsvp.html" aria-current="page">RSVP</a>
+      <button class="nav__lang" type="button" data-lang-toggle data-i18n="lang.switch">한국어</button>
     </nav>
   </div>
 </header>
@@ -45,24 +46,17 @@
 <main id="main" class="section section--white">
   <div class="wrap wrap--narrow">
 
-    <p class="eyebrow">Thursday, April 15, 2027 &middot; Sweeney Barn</p>
-    <h1 class="section__title">RSVP</h1>
-    <p class="section__lede">
-      Kindly respond by <strong id="rsvpDeadline">February 15, 2027</strong>.
-      One form per invitation &mdash; if you are replying for two, the whole party
-      goes on this one.
-    </p>
+    <p class="eyebrow" data-i18n="rsvp.eyebrow">Thursday, April 15, 2027 &middot; Sweeney Barn</p>
+    <h1 class="section__title" data-i18n="rsvp.title">RSVP</h1>
+    <p class="section__lede"><span data-i18n="rsvp.lede.1">Kindly respond by</span> <strong id="rsvpDeadline">February 15, 2027</strong><span data-i18n="rsvp.lede.2">. One form per invitation — if you are replying for two, the whole party goes on this one.</span></p>
 
     <!-- Shown when the form is not wired up yet. Deliberately offers email
          rather than the Google Form: sending guests to docs.google.com is the
          thing this page exists to avoid. -->
     <div class="formcard" id="notReady" hidden>
-      <h2>Nearly ready</h2>
-      <p>
-        Our RSVP form is being set up and will be here within a day or two &mdash;
-        please do check back. If you would rather reply now, just email us at
-        <a id="fallbackEmail" href="mailto:kyuminleolee@gmail.com">kyuminleolee@gmail.com</a>
-        with your name, whether you can make it, and how many of you there will be.
+      <h2 data-i18n="rsvp.notready.h">Nearly ready</h2>
+      <p><span data-i18n="rsvp.notready.b">Our RSVP form is being set up and will be here within a day or two — please do check back. If you would rather reply now, just email us at</span>
+        <a id="fallbackEmail" href="mailto:kyuminleolee@gmail.com">kyuminleolee@gmail.com</a> <span data-i18n="rsvp.notready.c">with your name, whether you can make it, and how many of you there will be.</span>
       </p>
     </div>
 
@@ -72,29 +66,29 @@
       <h2 id="doneTitle">Thank you</h2>
       <p id="doneBody">We have your reply, and we cannot wait to see you.</p>
       <p class="done__actions">
-        <a class="btn btn--ghost" href="index.html">Back to the website</a>
-        <button class="btn btn--ghost" type="button" id="againBtn">Send another reply</button>
+        <a class="btn btn--ghost" href="index.html" data-i18n="rsvp.done.back">Back to the website</a>
+        <button class="btn btn--ghost" type="button" id="againBtn" data-i18n="rsvp.done.more">Send another reply</button>
       </p>
     </div>
 
     <form class="rsvpform" id="rsvpForm" novalidate hidden>
 
       <div class="field">
-        <label class="field__label" for="f-name">Your full name <span class="req">*</span></label>
-        <p class="field__hint">If you are replying for two people, both names here.</p>
+        <label class="field__label" for="f-name" data-i18n="rsvp.name">Your full name <span class="req">*</span></label>
+        <p class="field__hint" data-i18n="rsvp.name.hint">If you are replying for two people, both names here.</p>
         <input class="field__input" type="text" id="f-name" name="name" autocomplete="name" required>
         <p class="field__error" id="e-name" hidden></p>
       </div>
 
       <div class="field" id="emailField">
-        <label class="field__label" for="f-email">Email address <span class="req">*</span></label>
-        <p class="field__hint">So we can reach you if anything changes.</p>
+        <label class="field__label" for="f-email" data-i18n="rsvp.email">Email address <span class="req">*</span></label>
+        <p class="field__hint" data-i18n="rsvp.email.hint">So we can reach you if anything changes.</p>
         <input class="field__input" type="email" id="f-email" name="email" autocomplete="email" required>
         <p class="field__error" id="e-email" hidden></p>
       </div>
 
       <fieldset class="field">
-        <legend class="field__label">Will you be joining us? <span class="req">*</span></legend>
+        <legend class="field__label" data-i18n="rsvp.attending">Will you be joining us? <span class="req">*</span></legend>
         <div class="choices" id="attendingChoices"></div>
         <p class="field__error" id="e-attending" hidden></p>
       </fieldset>
@@ -102,15 +96,15 @@
       <!-- Everything below is only relevant to a yes. -->
       <div id="ifAttending" hidden>
         <div class="field" id="partyField">
-          <label class="field__label" for="f-party">How many of you are coming? <span class="req">*</span></label>
-          <p class="field__hint">Including yourself, and only those named on your invitation.</p>
+          <label class="field__label" for="f-party" data-i18n="rsvp.party">How many of you are coming? <span class="req">*</span></label>
+          <p class="field__hint" data-i18n="rsvp.party.hint">Including yourself, and only those named on your invitation.</p>
           <input class="field__input field__input--short" type="number" id="f-party" name="party" min="1" max="12" step="1" inputmode="numeric">
           <p class="field__error" id="e-party" hidden></p>
         </div>
 
         <div class="field" id="partyNamesField" hidden>
-          <label class="field__label" for="f-partyNames">And who is coming with you?</label>
-          <p class="field__hint">Everyone except yourself, since you are named above. One per line, or separated by commas — it helps us get the place cards right.</p>
+          <label class="field__label" for="f-partyNames" data-i18n="rsvp.names">And who is coming with you?</label>
+          <p class="field__hint" data-i18n="rsvp.names.hint">Everyone except yourself, since you are named above. One per line, or separated by commas — it helps us get the place cards right.</p>
           <textarea class="field__input" id="f-partyNames" rows="3"></textarea>
           <p class="field__error" id="e-partyNames" hidden></p>
         </div>
@@ -122,7 +116,7 @@
         </fieldset>
 
         <div class="field" id="dietaryField">
-          <label class="field__label" for="f-dietary">Any dietary restrictions or allergies?</label>
+          <label class="field__label" for="f-dietary" data-i18n="rsvp.dietary">Any dietary restrictions or allergies?</label>
           <input class="field__input" type="text" id="f-dietary" name="dietary">
         </div>
 
@@ -140,8 +134,8 @@
       <p class="formerror" id="formError" role="alert" hidden></p>
 
       <div class="formactions">
-        <button class="btn btn--solid" type="submit" id="submitBtn">Send our reply</button>
-        <p class="formactions__note">You can send again if you need to change something.</p>
+        <button class="btn btn--solid" type="submit" id="submitBtn" data-i18n="rsvp.submit">Send our reply</button>
+        <p class="formactions__note" data-i18n="rsvp.again">You can send again if you need to change something.</p>
       </div>
     </form>
 
@@ -151,7 +145,7 @@
 <footer class="footer">
   <div class="wrap">
     <p class="footer__names">Leo <span class="amp">&amp;</span> Yoonsun</p>
-    <p class="footer__date">April 15, 2027 &middot; Sweeney Barn &middot; Manassas, Virginia</p>
+    <p class="footer__date" data-i18n="footer.date">April 15, 2027 &middot; Sweeney Barn &middot; Manassas, Virginia</p>
   </div>
 </footer>
 
@@ -159,8 +153,9 @@
      and the guest stays on our site the whole time. -->
 <iframe name="gformSink" id="gformSink" title="Form submission target" hidden></iframe>
 
-<script src="assets/js/config.js?v=25"></script>
-<script src="assets/js/main.js?v=25"></script>
-<script src="assets/js/rsvp.js?v=25"></script>
+<script src="assets/js/i18n.js?v=26"></script>
+<script src="assets/js/config.js?v=26"></script>
+<script src="assets/js/main.js?v=26"></script>
+<script src="assets/js/rsvp.js?v=26"></script>
 </body>
 </html>

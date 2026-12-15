@@ -27,6 +27,7 @@
   var form = cfg.rsvpForm || {};
   var entries = form.entries || {};
   var $ = function (id) { return document.getElementById(id); };
+  var T = function (k) { return (window.I18N && window.I18N.t(k)) || ""; };
 
   /* --- Work out where to post ------------------------------------------ */
   // The form id sits in the viewform URL already in config, so it is not
@@ -81,8 +82,8 @@
   }
 
   var attendingHost = $("attendingChoices");
-  addChoice(attendingHost, "attending", yesLabel, "Joyfully accepts — we would not miss it");
-  addChoice(attendingHost, "attending", noLabel, "Regretfully declines — we cannot make it");
+  var yesInput = addChoice(attendingHost, "attending", yesLabel, T("rsvp.yes"));
+  var noInput = addChoice(attendingHost, "attending", noLabel, T("rsvp.no"));
 
   var mealHost = $("mealChoices");
   var meals = Array.isArray(form.meals) ? form.meals : [];
@@ -160,24 +161,24 @@
     ["name", "email", "party", "partyNames", "attending"].forEach(clearError);
 
     if (!$("f-name").value.trim()) {
-      setError("name", "Please tell us who is replying.");
+      setError("name", T("rsvp.err.name"));
       problems.push("name");
     }
 
     var email = $("f-email").value.trim();
     if (hasEmail) {
       if (!email) {
-        setError("email", "We need an email address in case anything changes.");
+        setError("email", T("rsvp.err.email"));
         problems.push("email");
       } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        setError("email", "That does not look like an email address.");
+        setError("email", T("rsvp.err.email2"));
         problems.push("email");
       }
     }
 
     var attending = document.querySelector('input[name="attending"]:checked');
     if (!attending) {
-      setError("attending", "Please let us know either way.");
+      setError("attending", T("rsvp.err.att"));
       problems.push("attending");
     }
 
@@ -185,10 +186,10 @@
       var party = $("f-party").value.trim();
       var n = parseInt(party, 10);
       if (!party || isNaN(n) || n < 1) {
-        setError("party", "How many of you should we seat?");
+        setError("party", T("rsvp.err.party"));
         problems.push("party");
       } else if (n > 12) {
-        setError("party", "That is more than we can seat on one reply — please email us.");
+        setError("party", T("rsvp.err.party2"));
         problems.push("party");
       } else if (askNames && n > 1) {
         // One guest is already named at the top of the form; two or more are not.
@@ -196,7 +197,7 @@
           .split(/[\n,]+/)
           .filter(function (x) { return x.trim(); }).length;
         if (namesGiven < n - 1) {
-          setError("partyNames", "Please list everyone coming with you, so we can name their seats.");
+          setError("partyNames", T("rsvp.err.names"));
           problems.push("partyNames");
         }
       }
@@ -279,10 +280,8 @@
     var attending = fieldValue("attending");
     var isYes = attending === yesLabel;
 
-    $("doneTitle").textContent = isYes ? "Wonderful" : "Thank you for letting us know";
-    $("doneBody").textContent = isYes
-      ? "Your reply is in. We cannot wait to see you on April 15th."
-      : "We are sorry to miss you, and glad you told us. We will raise a glass to you anyway.";
+    $("doneTitle").textContent = T(isYes ? "rsvp.done.yes.h" : "rsvp.done.no.h");
+    $("doneBody").textContent = T(isYes ? "rsvp.done.yes.b" : "rsvp.done.no.b");
 
     formEl.hidden = true;
     $("done").hidden = false;
@@ -306,7 +305,7 @@
     sending = true;
     formError.hidden = true;
     submitBtn.disabled = true;
-    submitBtn.textContent = "Sending…";
+    submitBtn.textContent = T("rsvp.sending");
     submitToGoogle();
 
     // The iframe's load event is the only signal we get. If it never comes —
@@ -316,10 +315,8 @@
       if (!sending) return;
       sending = false;
       submitBtn.disabled = false;
-      submitBtn.textContent = "Send our reply";
-      formError.textContent =
-        "That did not go through — please check your connection and try again, " +
-        "or email us and we will add you by hand.";
+      submitBtn.textContent = T("rsvp.submit");
+      formError.textContent = T("rsvp.err.send");
       formError.hidden = false;
     }, 12000);
   });
@@ -330,7 +327,7 @@
     clearTimeout(watchdog);
     sending = false;
     submitBtn.disabled = false;
-    submitBtn.textContent = "Send our reply";
+    submitBtn.textContent = T("rsvp.submit");
     showDone();
   });
 
@@ -343,4 +340,11 @@
   });
 
   syncAttending();
+
+  document.addEventListener("languagechange", function () {
+    // Only the visible labels change; the values Google receives do not.
+    if (yesInput) yesInput.nextSibling.textContent = T("rsvp.yes");
+    if (noInput) noInput.nextSibling.textContent = T("rsvp.no");
+    if (!sending) submitBtn.textContent = T("rsvp.submit");
+  });
 })();

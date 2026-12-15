@@ -635,3 +635,76 @@ ol, ul { margin: 0; padding: 0; }
   color: var(--ink); margin: 0; line-height: 1.4;
   overflow-wrap: break-word;
 }
+
+/* --- Language chooser ---------------------------------------------------
+   Covers the page on a first visit only; the choice is remembered after.
+   ------------------------------------------------------------------------ */
+body.gated { overflow: hidden; }
+
+.gate {
+  position: fixed; inset: 0; z-index: 500;
+  display: flex; align-items: center; justify-content: center;
+  padding: var(--pad); text-align: center;
+  background:
+    radial-gradient(70% 55% at 20% 15%, rgba(199,181,227,0.45) 0%, rgba(199,181,227,0) 60%),
+    radial-gradient(60% 50% at 85% 85%, rgba(138,94,156,0.16) 0%, rgba(138,94,156,0) 62%),
+    linear-gradient(170deg, var(--white) 0%, var(--lilac-tint) 100%);
+  opacity: 1; transition: opacity 0.4s ease;
+}
+.gate.is-going { opacity: 0; pointer-events: none; }
+
+.gate__mark {
+  font-family: var(--display); font-size: 1.4rem; letter-spacing: 0.1em;
+  margin: 0 0 1.75rem; color: var(--ink);
+}
+.gate__mark .amp { color: var(--accent); font-style: italic; }
+.gate__names {
+  font-family: var(--script); font-size: clamp(2.6rem, 9vw, 4.5rem);
+  line-height: 1.15; margin: 0 0 0.4rem; color: var(--ink); padding-bottom: 0.08em;
+}
+.gate__date {
+  font-family: var(--display); font-size: 0.95rem; letter-spacing: 0.18em;
+  text-transform: uppercase; color: var(--accent); margin: 0 0 2.5rem;
+}
+.gate__prompt {
+  font-family: var(--display); font-size: 1.1rem; color: var(--ink-soft);
+  line-height: 1.8; margin: 0 0 1.75rem;
+}
+.gate__prompt span { color: var(--ink); }
+.gate__actions { display: flex; gap: 0.85rem; justify-content: center; flex-wrap: wrap; }
+.gate__actions .btn { border: 1px solid var(--violet); cursor: pointer; font-family: inherit; }
+.gate__ko { background: transparent; color: var(--violet); }
+.gate__ko:hover { background: var(--violet); color: #fff; }
+
+@media (prefers-reduced-motion: reduce) { .gate { transition: none; } }
+
+/* --- The switch in the header ------------------------------------------- */
+.nav__lang {
+  background: none; border: 0; cursor: pointer; font-family: inherit;
+  font-size: 0.78rem; letter-spacing: 0.1em; color: var(--ink-soft);
+  padding: 0.45rem 0.2rem; white-space: nowrap;
+}
+.nav__lang:hover { color: var(--violet); }
+@media (max-width: 860px) {
+  .nav__lang { text-align: left; padding: 0.85rem 0; border-bottom: 1px solid var(--line); width: 100%; }
+}
+
+/* --- Korean typography ---------------------------------------------------
+   The Latin faces carry no Hangul, and the script face least of all, so a
+   Korean serif stands in for both while Korean is selected.
+   ------------------------------------------------------------------------ */
+.lang-ko {
+  --display: "Nanum Myeongjo", "Apple SD Gothic Neo", "Malgun Gothic", serif;
+  --sans: "Noto Sans KR", -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --script: "Nanum Myeongjo", "Apple SD Gothic Neo", serif;
+}
+/* Hangul has no descenders to clear and reads better a little tighter. */
+.lang-ko .hero__script { font-size: clamp(2.6rem, 8vw, 5rem); line-height: 1.25; font-weight: 700; }
+.lang-ko .script-title { font-size: clamp(2.2rem, 6vw, 3.6rem); font-weight: 700; }
+.lang-ko .gate__names { font-weight: 700; }
+.lang-ko .hero__count { letter-spacing: 0.12em; }
+.lang-ko .eyebrow,
+.lang-ko .dash__eyebrow { letter-spacing: 0.14em; }
+/* Korean wraps anywhere, so keep lines from breaking mid-word where it hurts */
+.lang-ko .tl__text, .lang-ko .timeline__body h3, .lang-ko .field__label { word-break: keep-all; }
+.lang-ko .section__lede, .lang-ko .prose p, .lang-ko .faq__body p { word-break: keep-all; }
