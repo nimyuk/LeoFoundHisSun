@@ -64,22 +64,9 @@ window.WEDDING_CONFIG = {
       attending: "entry.778911414",   // Will you attend?
       dietary:   "entry.1517357264",  // Dietary restrictions
 
-      // Phone number, asked only of guests who accept.
-      //
-      // BLANK ON PURPOSE. Once the question above is renamed to the party
-      // question, the form has nowhere left to put a phone number, so the
-      // field stays hidden on rsvp.html until you add a new question:
-      //
-      //   1. In the Google Form, add a Short answer question titled
-      //      "Phone number". Add it at the END, after the others.
-      //   2. Three dots, "Get pre-filled link", type anything in every
-      //      question, "Get link", and copy the link it gives you.
-      //   3. In that link find the entry number sitting next to what you
-      //      typed for the phone question, and paste it between the quotes
-      //      below — "entry.123456789", the number ALONE, nothing else.
-      //
-      // A new question adds a new column at the far right of the sheet.
-      phone:     "",
+      // Phone number. Asked only of guests who accept, and optional even
+      // then — a blank box sends nothing at all.
+      phone:     "entry.831625474",
       meal:      "",                  // no such question on the form
       song:      "",
       note:      "",
