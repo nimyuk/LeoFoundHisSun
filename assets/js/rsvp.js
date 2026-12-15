@@ -197,13 +197,11 @@
 
     if (hasPhone && attending && attending.value === yesLabel) {
       var phone = $("f-phone").value.trim();
-      // Deliberately loose: guests write numbers every which way, and the
-      // only thing worth rejecting is something too short to be a number.
-      if (!phone) {
-        setError("phone", "We would like a number in case we need to reach you.");
-        problems.push("phone");
-      } else if (phone.replace(/\D/g, "").length < 10) {
-        setError("phone", "That looks too short — please include the area code.");
+      // Optional, so a blank box is a perfectly good answer and passes.
+      // Only something typed that cannot be a number is worth stopping for,
+      // and even then loosely: guests write numbers every which way.
+      if (phone && phone.replace(/\D/g, "").length < 10) {
+        setError("phone", "That looks too short — please include the area code, or leave it blank.");
         problems.push("phone");
       }
     }
