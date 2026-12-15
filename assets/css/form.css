@@ -29,7 +29,7 @@
 .field__input {
   width: 100%; font: inherit; font-size: 1rem; color: var(--ink);
   padding: 0.75rem 0.85rem;
-  background: var(--white); border: 1px solid var(--line); border-radius: 4px;
+  background: var(--white); border: 1px solid var(--line); border-radius: var(--radius-sm);
   transition: border-color 0.18s ease, box-shadow 0.18s ease;
 }
 .field__input:focus {
@@ -51,7 +51,7 @@ textarea.field__input { resize: vertical; min-height: 6rem; }
 .choice {
   display: flex; align-items: flex-start; gap: 0.7rem; cursor: pointer;
   padding: 0.85rem 1rem;
-  border: 1px solid var(--line); border-radius: 4px;
+  border: 1px solid var(--line); border-radius: var(--radius-sm);
   background: var(--white);
   transition: border-color 0.18s ease, background 0.18s ease;
 }
@@ -68,7 +68,7 @@ textarea.field__input { resize: vertical; min-height: 6rem; }
 .formactions__note { margin: 0.9rem 0 0; font-size: 0.83rem; color: var(--ink-soft); font-style: italic; }
 
 .formerror {
-  margin: 1.5rem 0 0; padding: 0.85rem 1rem; border-radius: 4px;
+  margin: 1.5rem 0 0; padding: 0.85rem 1rem; border-radius: var(--radius-sm);
   background: rgba(161, 53, 83, 0.1); color: var(--rose); font-size: 0.9rem;
 }
 .formerror[hidden] { display: none; }
@@ -76,7 +76,7 @@ textarea.field__input { resize: vertical; min-height: 6rem; }
 /* --- Cards: not-ready, and thank-you ----------------------------------- */
 .formcard {
   margin-top: 1rem; padding: clamp(1.75rem, 5vw, 2.5rem);
-  border: 1px solid var(--line); border-radius: 4px; background: var(--lilac-pale);
+  border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--lilac-pale);
 }
 .formcard h2 { font-size: 1.6rem; margin-bottom: 0.6rem; }
 .formcard p { color: var(--ink-soft); font-size: 0.97rem; max-width: 56ch; }

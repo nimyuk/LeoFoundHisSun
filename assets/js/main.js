@@ -14,25 +14,46 @@
   var menu = document.getElementById("navMenu");
 
   if (toggle && menu) {
-    toggle.addEventListener("click", function () {
-      var open = menu.classList.toggle("is-open");
-      toggle.setAttribute("aria-expanded", String(open));
+    var closeMenu = function () {
+      menu.classList.remove("is-open");
+      toggle.setAttribute("aria-expanded", "false");
+      // hidden keeps it out of the tab order and away from screen readers
+      setTimeout(function () {
+        if (!menu.classList.contains("is-open")) menu.hidden = true;
+      }, 200);
+    };
+
+    toggle.addEventListener("click", function (e) {
+      e.stopPropagation();
+      var opening = !menu.classList.contains("is-open");
+      if (opening) {
+        menu.hidden = false;
+        // let the browser paint it hidden before animating it in
+        requestAnimationFrame(function () { menu.classList.add("is-open"); });
+      } else {
+        closeMenu();
+      }
+      toggle.setAttribute("aria-expanded", String(opening));
     });
 
     // Close the menu after tapping a link on mobile.
     menu.addEventListener("click", function (e) {
-      if (e.target.tagName === "A") {
-        menu.classList.remove("is-open");
-        toggle.setAttribute("aria-expanded", "false");
-      }
+      if (e.target.tagName === "A") closeMenu();
     });
 
     document.addEventListener("keydown", function (e) {
       if (e.key === "Escape" && menu.classList.contains("is-open")) {
-        menu.classList.remove("is-open");
-        toggle.setAttribute("aria-expanded", "false");
+        closeMenu();
         toggle.focus();
       }
+    });
+
+    // A dropdown has to close when you click away from it; the old full-width
+    // mobile menu did not, because there was nothing beside it to click.
+    document.addEventListener("click", function (e) {
+      if (!menu.classList.contains("is-open")) return;
+      if (menu.contains(e.target) || toggle.contains(e.target)) return;
+      closeMenu();
     });
   }
 
@@ -68,35 +89,69 @@
   }
 
   /* --- Countdown -------------------------------------------------------
-     One line, as on the landing page: "182 DAYS TO THE EVENT".
+     Days, hours, minutes and seconds. The markup is built once and only the
+     numbers are touched each second, so the browser is not re-laying out the
+     row sixty times a minute.
      --------------------------------------------------------------------- */
-  var countLine = document.getElementById("countdownLine");
+  var countdownEl = document.getElementById("countdown");
   var target = cfg.ceremonyStart ? new Date(cfg.ceremonyStart) : null;
 
-  if (countLine && target && !isNaN(target.getTime())) {
-    var end = cfg.receptionEnd ? new Date(cfg.receptionEnd) : null;
+  if (countdownEl && target && !isNaN(target.getTime())) {
+    var units = [
+      { key: "days", label: "Days" },
+      { key: "hours", label: "Hours" },
+      { key: "minutes", label: "Minutes" },
+      { key: "seconds", label: "Seconds" }
+    ];
 
-    var renderCount = function () {
+    var nums = {};
+    units.forEach(function (u) {
+      var box = document.createElement("div");
+      box.className = "countdown__unit";
+
+      var num = document.createElement("span");
+      num.className = "countdown__num";
+      num.textContent = "--";
+
+      var label = document.createElement("span");
+      label.className = "countdown__label";
+      label.textContent = u.label;
+
+      box.appendChild(num);
+      box.appendChild(label);
+      countdownEl.appendChild(box);
+      nums[u.key] = num;
+    });
+
+    var pad = function (n) { return n < 10 ? "0" + n : String(n); };
+    var countTimer;
+
+    var tick = function () {
       var diff = target.getTime() - Date.now();
 
       if (diff <= 0) {
-        countLine.textContent =
-          end && !isNaN(end.getTime()) && Date.now() < end.getTime()
-            ? "Today is the day"
-            : "Married";
+        countdownEl.innerHTML = "";
+        var msg = document.createElement("p");
+        msg.className = "countdown__message";
+        var over = cfg.receptionEnd ? new Date(cfg.receptionEnd) : null;
+        msg.textContent =
+          over && !isNaN(over.getTime()) && Date.now() < over.getTime()
+            ? "Today is the day."
+            : "Married — thank you for celebrating with us.";
+        countdownEl.appendChild(msg);
         clearInterval(countTimer);
         return;
       }
 
-      // Round up, so the last day before the wedding reads "1 day", not "0".
-      var days = Math.ceil(diff / 86400000);
-      countLine.textContent = days === 1 ? "1 DAY TO THE EVENT" : days + " DAYS TO THE EVENT";
+      var s = Math.floor(diff / 1000);
+      nums.days.textContent = String(Math.floor(s / 86400));
+      nums.hours.textContent = pad(Math.floor(s / 3600) % 24);
+      nums.minutes.textContent = pad(Math.floor(s / 60) % 60);
+      nums.seconds.textContent = pad(s % 60);
     };
 
-    renderCount();
-    // Once a minute is plenty for a figure that changes daily, and it keeps
-    // the line correct across midnight without a timer per second.
-    var countTimer = setInterval(renderCount, 60000);
+    tick();
+    countTimer = setInterval(tick, 1000);
   }
 
   /* --- Hero photograph --------------------------------------------------

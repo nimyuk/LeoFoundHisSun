@@ -22,7 +22,7 @@
 .lock__card {
   width: 100%; max-width: 390px; text-align: center;
   background: rgba(255,255,255,0.72); border: 1px solid var(--line);
-  border-radius: 6px; padding: clamp(2rem, 6vw, 2.75rem);
+  border-radius: var(--radius-sm); padding: clamp(2rem, 6vw, 2.75rem);
 }
 .lock__mark { font-family: var(--display); font-size: 1.4rem; letter-spacing: 0.1em; margin-bottom: 1.5rem; }
 .lock__mark .amp { color: var(--accent); font-style: italic; }
@@ -35,7 +35,7 @@
 }
 .lock__input {
   width: 100%; padding: 0.8rem 0.9rem; font: inherit; font-size: 1rem;
-  border: 1px solid var(--line); border-radius: 4px; background: #fff;
+  border: 1px solid var(--line); border-radius: var(--radius-sm); background: #fff;
   color: var(--ink); margin-bottom: 1.1rem;
 }
 .lock__input:focus { border-color: var(--violet); outline: none; box-shadow: 0 0 0 3px rgba(107,84,148,0.12); }
@@ -43,7 +43,7 @@
 
 .lock__error {
   margin: 1.1rem 0 0; font-size: 0.88rem; color: var(--rose);
-  background: rgba(161,53,83,0.1); padding: 0.65rem 0.8rem; border-radius: 4px;
+  background: rgba(161,53,83,0.1); padding: 0.65rem 0.8rem; border-radius: var(--radius-sm);
 }
 .lock__note { margin: 1.75rem 0 0; font-size: 0.78rem; color: var(--ink-soft); line-height: 1.6; }
 
@@ -79,7 +79,7 @@
 
 /* --- Panels ------------------------------------------------------------ */
 .panel {
-  background: var(--white); border: 1px solid var(--line); border-radius: 6px;
+  background: var(--white); border: 1px solid var(--line); border-radius: var(--radius-sm);
   padding: clamp(1.25rem, 3.5vw, 2rem); margin-bottom: 1.5rem;
 }
 .panel[hidden] { display: none; }
@@ -99,7 +99,7 @@
 .loader__steps strong { color: var(--ink); font-weight: 400; }
 
 .drop {
-  border: 1.5px dashed var(--lilac-mid); border-radius: 6px;
+  border: 1.5px dashed var(--lilac-mid); border-radius: var(--radius-sm);
   padding: clamp(2rem, 6vw, 3rem); text-align: center; cursor: pointer;
   background: rgba(199,181,227,0.1); transition: background 0.2s ease, border-color 0.2s ease;
 }
@@ -114,7 +114,7 @@
 }
 .loader__paste textarea {
   width: 100%; margin: 0.75rem 0; padding: 0.75rem; font-family: ui-monospace, Menlo, Consolas, monospace;
-  font-size: 0.8rem; border: 1px solid var(--line); border-radius: 4px; resize: vertical;
+  font-size: 0.8rem; border: 1px solid var(--line); border-radius: var(--radius-sm); resize: vertical;
   background: #fff; color: var(--ink);
 }
 
@@ -126,7 +126,7 @@
 
 .loader__error {
   margin: 1.25rem 0 0; font-size: 0.88rem; color: var(--rose);
-  background: rgba(161,53,83,0.1); padding: 0.75rem 0.9rem; border-radius: 4px;
+  background: rgba(161,53,83,0.1); padding: 0.75rem 0.9rem; border-radius: var(--radius-sm);
 }
 
 /* --- Column mapping ---------------------------------------------------- */
@@ -139,14 +139,14 @@
 }
 .mapping__field select {
   font: inherit; font-size: 0.85rem; padding: 0.55rem 0.6rem;
-  border: 1px solid var(--line); border-radius: 4px; background: #fff; color: var(--ink);
+  border: 1px solid var(--line); border-radius: var(--radius-sm); background: #fff; color: var(--ink);
   max-width: 100%;
 }
 
 /* --- Stats ------------------------------------------------------------- */
 .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem; margin-bottom: 2rem; }
 .stat {
-  padding: 1.25rem; border: 1px solid var(--line); border-radius: 4px;
+  padding: 1.25rem; border: 1px solid var(--line); border-radius: var(--radius-sm);
   background: rgba(255,255,255,0.6); text-align: center;
 }
 .stat__num { display: block; font-family: var(--display); font-size: 2.4rem; line-height: 1; font-variant-numeric: tabular-nums; }
@@ -180,7 +180,7 @@
 /* --- Table ------------------------------------------------------------- */
 .search, .filter {
   font: inherit; font-size: 0.85rem; padding: 0.55rem 0.7rem;
-  border: 1px solid var(--line); border-radius: 4px; background: #fff; color: var(--ink);
+  border: 1px solid var(--line); border-radius: var(--radius-sm); background: #fff; color: var(--ink);
 }
 .search { min-width: 220px; }
 .search:focus, .filter:focus { outline: none; border-color: var(--violet); }
