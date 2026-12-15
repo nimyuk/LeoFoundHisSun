@@ -10,6 +10,7 @@ photographer. Drop files in here with these exact names to swap them in.
 | `yoonsun.jpg` | Right sun portrait in Our Story | 600 × 600, square |
 | `no.*` | The answer to "Are children invited?" in the FAQ | any, shown at 240px |
 | `story-1.jpg` … `story-5.jpg` | the Our Story timeline | portrait, 600 × 800 |
+| `venue.jpg` | The photo at the top of Venue & Travel | 1600 × 900, landscape |
 | `hero.jpg` | Full-bleed background behind the names | 2400 × 1600, landscape |
 | `share.jpg` | Link preview when the site is texted or posted | 1200 × 630 |
 
@@ -50,6 +51,17 @@ works, since the picture is cropped to fit rather than squashed.
 Each slot is independent: a milestone with no file simply shows its date and
 caption, so the dates can go up now and the pictures can follow one at a
 time. Adding a sixth milestone means adding `story-6.jpg` alongside it.
+
+## The venue photograph
+
+Drop a landscape photo of Sweeney Barn at `assets/img/venue.jpg` and it
+appears in a rounded frame under the heading on Venue & Travel. Like every
+other slot here, the frame stays hidden until the file loads, so the address
+and the timeline read correctly on their own until you add one.
+
+It is cropped to fill a wide frame, so a landscape shot works best. If you use
+one of the venue's own photographs, ask them first — their website images are
+their photographer's work, not free to republish.
 
 ## The hero photograph
 

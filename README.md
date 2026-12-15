@@ -8,10 +8,9 @@ dependencies to keep alive between now and the wedding — open `index.html` in 
 browser and it works.
 
 ```
-index.html            the landing page: names, date, countdown, RSVP
+index.html            the landing page: names, countdown, the one RSVP button
 story.html            Our Story, with the two sun portraits
-schedule.html         the day's timeline
-venue.html            Sweeney Barn: address, parking, dress code
+venue.html            Venue & Travel: address, phone, photo, and the day's timeline
 honeymoon.html        the honeymoon fund and its Venmo button
 faq.html              questions and answers
 rsvp.html             the RSVP form guests fill in
@@ -21,7 +20,7 @@ assets/css/styles.css palette, type, layout, shared across every page
 assets/css/form.css   the RSVP form
 assets/css/admin.css  the dashboard
 assets/js/config.js   ← edit this first: date, RSVP ids, Venmo, contact
-assets/js/main.js     countdown, nav, sun portraits, Venmo button
+assets/js/main.js     countdown, nav, photo slots, Venmo button
 assets/js/rsvp.js     the RSVP form
 assets/js/admin.js    the dashboard
 assets/wedding.ics    a calendar file — nothing links to it at the moment

@@ -123,15 +123,6 @@ ol, ul { margin: 0; padding: 0; }
 
 .nav__right { display: flex; align-items: center; gap: 0.9rem; position: relative; }
 
-.nav__cta {
-  border: 1px solid var(--violet); border-radius: var(--radius-pill);
-  padding: 0.5rem 1.25rem; color: var(--violet) !important;
-  font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase;
-  text-decoration: none; white-space: nowrap;
-  transition: background 0.2s ease, color 0.2s ease;
-}
-.nav__cta:hover, .nav__cta.is-current { background: var(--violet); color: #fff !important; }
-
 /* the three bars */
 .nav__toggle {
   display: block; background: none; border: 0; cursor: pointer;
@@ -426,6 +417,21 @@ ol, ul { margin: 0; padding: 0; }
 .venue__links a { font-size: 0.87rem; letter-spacing: 0.06em; text-decoration: none; }
 .venue__links a:hover { text-decoration: underline; }
 
+/* Hidden in the markup until the file is confirmed to load, so the page
+   reads correctly before a photo of the barn has been added. */
+.venue__photo {
+  margin: 0 0 clamp(2rem, 4vw, 3rem); border-radius: var(--radius);
+  overflow: hidden; background: var(--lilac-pale);
+}
+.venue__photo img { display: block; width: 100%; height: clamp(220px, 42vw, 440px); object-fit: cover; }
+
+.venue__phone { margin: 0 0 1.25rem; }
+.venue__phone a {
+  font-size: 1.05rem; letter-spacing: 0.04em; text-decoration: none;
+  border-bottom: 1px solid var(--lilac-mid); padding-bottom: 2px;
+}
+.venue__phone a:hover { border-bottom-color: var(--violet); }
+
 .deflist { margin: 0; }
 .deflist dt {
   font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase;
@@ -563,8 +569,7 @@ ol, ul { margin: 0; padding: 0; }
 
 /* --- Current page in the nav ------------------------------------------ */
 .nav__menu a.is-current { color: var(--violet); }
-.nav__menu a.is-current:not(.nav__cta) { border-bottom: 1px solid var(--lilac-mid); }
-.nav__cta.is-current { background: var(--violet); color: #fff !important; }
+.nav__menu a.is-current { border-bottom: 1px solid var(--lilac-mid); }
 
 /* The landing page is the hero and nothing else, so it keeps the full
    viewport without a scroll cue pointing at an empty page. */

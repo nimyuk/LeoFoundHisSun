@@ -241,7 +241,7 @@
      Each slot stays hidden until its file is confirmed to load, so the
      captions can go up long before the pictures do.
      --------------------------------------------------------------------- */
-  Array.prototype.forEach.call(document.querySelectorAll(".tl__photo"), function (fig) {
+  Array.prototype.forEach.call(document.querySelectorAll(".tl__photo, .venue__photo"), function (fig) {
     var img = fig.querySelector("img");
     if (!img) return;
 
