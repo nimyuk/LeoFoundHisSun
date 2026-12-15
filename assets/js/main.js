@@ -6,10 +6,6 @@
   "use strict";
 
   var cfg = window.WEDDING_CONFIG || {};
-  // i18n.js is loaded first; fall back to the English text if it is missing.
-  var T = function (k, vars) {
-    return (window.I18N && window.I18N.t(k, vars)) || "";
-  };
 
   document.documentElement.classList.remove("no-js");
 
@@ -75,26 +71,26 @@
      One line, as on the landing page: "182 DAYS TO THE EVENT".
      --------------------------------------------------------------------- */
   var countLine = document.getElementById("countdownLine");
-  var renderCount;
   var target = cfg.ceremonyStart ? new Date(cfg.ceremonyStart) : null;
 
   if (countLine && target && !isNaN(target.getTime())) {
     var end = cfg.receptionEnd ? new Date(cfg.receptionEnd) : null;
 
-    renderCount = function () {
+    var renderCount = function () {
       var diff = target.getTime() - Date.now();
 
       if (diff <= 0) {
         countLine.textContent =
           end && !isNaN(end.getTime()) && Date.now() < end.getTime()
-            ? T("hero.today") : T("hero.married");
+            ? "Today is the day"
+            : "Married";
         clearInterval(countTimer);
         return;
       }
 
       // Round up, so the last day before the wedding reads "1 day", not "0".
       var days = Math.ceil(diff / 86400000);
-      countLine.textContent = days === 1 ? T("hero.day") : T("hero.days", { n: days });
+      countLine.textContent = days === 1 ? "1 DAY TO THE EVENT" : days + " DAYS TO THE EVENT";
     };
 
     renderCount();
@@ -204,8 +200,7 @@
   /* --- Honeymoon fund -------------------------------------------------- */
   var giftMount = document.getElementById("giftMount");
 
-  function buildGift() {
-    if (!giftMount) return;
+  if (giftMount) {
     var gift = cfg.honeymoon || {};
     var venmo = (gift.venmo || "").trim();
     var links = [];
@@ -215,7 +210,7 @@
       var venmoUrl = /^https?:\/\//i.test(venmo)
         ? venmo
         : "https://venmo.com/u/" + venmo.replace(/^@/, "");
-      links.push({ label: T("hm.venmo"), url: venmoUrl, primary: true });
+      links.push({ label: "Give via Venmo", url: venmoUrl, primary: true });
     }
 
     if ((gift.otherUrl || "").trim() && (gift.otherLabel || "").trim()) {
@@ -240,20 +235,11 @@
     } else {
       var soon = document.createElement("p");
       soon.className = "gift__soon";
-      soon.textContent = T("hm.soon");
+      soon.textContent =
+        "We are still setting this up — a link will appear here before the invitations go out.";
       giftMount.appendChild(soon);
     }
   }
-  buildGift();
-
-  /* --- Redraw on a language change -------------------------------------
-     The countdown and the Venmo button are written by this file, so they are
-     not covered by the data-i18n sweep and have to be rebuilt by hand.
-     --------------------------------------------------------------------- */
-  document.addEventListener("languagechange", function () {
-    if (typeof renderCount === "function") renderCount();
-    if (giftMount) { giftMount.textContent = ""; buildGift(); }
-  });
 
   /* --- Config-driven text --------------------------------------------- */
   var deadlineEl = document.getElementById("rsvpDeadline");
