@@ -182,7 +182,9 @@ textarea.field__input { resize: vertical; min-height: 5.5rem; }
 
 .formcard--done { text-align: center; }
 .formcard--done p { margin-inline: auto; max-width: 46ch; }
-.done__mark {
+/* Specific enough to beat ".formcard p" above, which would otherwise
+   paint this tick in body-text grey and all but hide it. */
+.formcard .done__mark {
   width: 54px; height: 54px; margin: 0 auto 1.1rem; border-radius: 50%;
   background: var(--sage); color: #fff;
   font-size: 1.6rem; line-height: 54px; text-align: center;
