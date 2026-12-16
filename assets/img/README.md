@@ -70,7 +70,7 @@ as a full-bleed background: a dark scrim goes over it and the text turns
 white, as on the reference design. **No CSS to edit** — the page checks
 whether the file loaded and switches itself.
 
-With no file there, the landing page keeps the lilac wash and dark text, so
+With no file there, the landing page keeps the blush wash and dark text, so
 nothing looks broken while you are still choosing a picture.
 
 Pick something with a calm middle: the names and the countdown sit across the

@@ -14,7 +14,7 @@
 .invite {
   text-align: center;
   padding: clamp(3rem, 9vw, 5rem) 0 clamp(2.5rem, 7vw, 4rem);
-  background: linear-gradient(180deg, var(--lilac-tint) 0%, var(--lilac-pale) 60%, var(--white) 100%);
+  background: linear-gradient(180deg, var(--blush-tint) 0%, var(--blush-pale) 60%, var(--white) 100%);
 }
 .invite__eyebrow {
   font-size: 0.72rem; letter-spacing: 0.3em; text-transform: uppercase;
@@ -41,7 +41,7 @@
   background: var(--white); border: 1px solid var(--line);
   border-radius: var(--radius);
   padding: clamp(1.6rem, 5vw, 2.5rem);
-  box-shadow: 0 10px 30px rgba(45, 37, 53, 0.05);
+  box-shadow: 0 10px 30px rgb(var(--ink-rgb) / 0.05);
 }
 .formpanel[hidden] { display: none; }
 
@@ -56,7 +56,7 @@
 .essentials__names .amp { color: var(--accent); font-style: italic; }
 
 .essentials__row { margin: 0 0 1.6rem; }
-.essentials__icon { display: block; color: var(--accent); margin: 0 auto 0.6rem; }
+.essentials__icon { display: block; color: var(--sage); margin: 0 auto 0.6rem; }
 .essentials__icon svg { width: 20px; height: 20px; display: block; margin-inline: auto; }
 
 .essentials__primary {
@@ -66,10 +66,10 @@
 
 .essentials__link {
   display: inline-block; margin-top: 0.5rem;
-  font-size: 0.87rem; letter-spacing: 0.06em; color: var(--violet);
-  text-decoration: none; border-bottom: 1px solid var(--lilac-mid); padding-bottom: 2px;
+  font-size: 0.87rem; letter-spacing: 0.06em; color: var(--rosewood);
+  text-decoration: none; border-bottom: 1px solid var(--blush-mid); padding-bottom: 2px;
 }
-.essentials__link:hover { border-bottom-color: var(--violet); }
+.essentials__link:hover { border-bottom-color: var(--rosewood); }
 
 .essentials__deadline {
   margin: 1.75rem 0 0; padding-top: 1.5rem; border-top: 1px solid var(--line);
@@ -100,20 +100,20 @@
 .field__input {
   width: 100%; font: inherit; font-size: 1rem; color: var(--ink);
   padding: 0.8rem 0.95rem;
-  background: var(--lilac-pale); border: 1px solid var(--line);
+  background: var(--blush-pale); border: 1px solid var(--line);
   border-radius: var(--radius-sm);
   transition: border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
 }
 .field__input::placeholder { color: var(--ink-soft); opacity: 0.65; }
 .field__input:focus {
-  outline: none; background: var(--white); border-color: var(--violet);
-  box-shadow: 0 0 0 3px rgba(107, 84, 148, 0.14);
+  outline: none; background: var(--white); border-color: var(--rosewood);
+  box-shadow: 0 0 0 3px rgb(var(--rosewood-rgb) / 0.14);
 }
 .field__input--short { max-width: 7rem; }
 textarea.field__input { resize: vertical; min-height: 5.5rem; }
 
-.field__input.is-invalid { border-color: var(--rose); background: var(--white); }
-.field__error { margin: 0.5rem 0 0; font-size: 0.85rem; color: var(--rose); }
+.field__input.is-invalid { border-color: var(--alert); background: var(--white); }
+.field__error { margin: 0.5rem 0 0; font-size: 0.85rem; color: var(--alert); }
 .field__error[hidden] { display: none; }
 
 /* --- The attendance cards ----------------------------------------------
@@ -142,10 +142,10 @@ textarea.field__input { resize: vertical; min-height: 5.5rem; }
   display: block; margin-top: 0.2rem;
   font-size: 0.86rem; color: var(--ink-soft);
 }
-.choice:hover { border-color: var(--lilac-mid); background: var(--lilac-pale); }
+.choice:hover { border-color: var(--blush-mid); background: var(--blush-pale); }
 .choice:has(input:checked) {
-  border-color: var(--violet); background: var(--lilac-pale);
-  box-shadow: inset 0 0 0 1px var(--violet);
+  border-color: var(--rosewood); background: var(--blush-pale);
+  box-shadow: inset 0 0 0 1px var(--rosewood);
 }
 /* The visually hidden radio cannot show a focus ring, so the card wears it. */
 .choice:has(input:focus-visible) {
@@ -156,13 +156,13 @@ textarea.field__input { resize: vertical; min-height: 5.5rem; }
 .btn--send {
   display: block; width: 100%; margin-top: 2rem;
   border: 0; font-family: inherit; cursor: pointer;
-  background: var(--violet); color: #fff;
+  background: var(--rosewood); color: #fff;
   border-radius: var(--radius-pill);
   padding: 1.05rem 1.5rem;
   font-size: 0.82rem; letter-spacing: 0.16em; text-transform: uppercase;
   transition: background 0.22s ease, transform 0.22s ease;
 }
-.btn--send:hover { background: var(--violet-deep); transform: translateY(-1px); }
+.btn--send:hover { background: var(--rosewood-deep); transform: translateY(-1px); }
 .btn--send[disabled] { opacity: 0.6; cursor: default; transform: none; }
 
 .formactions__note {
@@ -172,7 +172,7 @@ textarea.field__input { resize: vertical; min-height: 5.5rem; }
 
 .formerror {
   margin: 1.5rem 0 0; padding: 0.85rem 1rem; border-radius: var(--radius-sm);
-  background: rgba(161, 53, 83, 0.1); color: var(--rose); font-size: 0.9rem;
+  background: rgb(var(--alert-rgb) / 0.1); color: var(--alert); font-size: 0.9rem;
 }
 .formerror[hidden] { display: none; }
 
@@ -184,7 +184,7 @@ textarea.field__input { resize: vertical; min-height: 5.5rem; }
 .formcard--done p { margin-inline: auto; max-width: 46ch; }
 .done__mark {
   width: 54px; height: 54px; margin: 0 auto 1.1rem; border-radius: 50%;
-  background: var(--violet); color: #fff;
+  background: var(--sage); color: #fff;
   font-size: 1.6rem; line-height: 54px; text-align: center;
 }
 .done__actions {
