@@ -254,14 +254,50 @@ meta tag alone is the correct tool here.
 The site is unlisted, not secret. Anyone with the link can open it, so treat
 the URL the way you would treat the invitation itself.
 
-### Adding a custom domain later
+### The custom domain: leofoundhissun.com
 
-Buy a domain, then on **Settings → Pages** enter it under **Custom domain**.
-At your registrar, add a `CNAME` record pointing `www` to `nimyuk.github.io`
-(or four `A` records to GitHub's IPs for the bare domain — GitHub shows the
-current list when you save). Tick **Enforce HTTPS** once the certificate
-provisions, which takes up to an hour. Nothing in the site needs to change,
-except the `og:image` URL in `index.html`.
+Do these in order. Putting the `CNAME` file in before DNS resolves takes the
+site offline until it catches up.
+
+**1. Buy `leofoundhissun.com`** and turn on auto-renew. A lapsed domain breaks
+every printed QR code at once.
+
+**2. At the registrar, add five records.** Four `A` records on the bare domain
+(host `@`), and one `CNAME` for `www`:
+
+```
+@      A       185.199.108.153
+@      A       185.199.109.153
+@      A       185.199.110.153
+@      A       185.199.111.153
+www    CNAME   nimyuk.github.io
+```
+
+Optionally also the four `AAAA` records for IPv6:
+`2606:50c0:8000::153`, `2606:50c0:8001::153`, `2606:50c0:8002::153`,
+`2606:50c0:8003::153`.
+
+These are GitHub's anycast addresses, confirmed by resolving
+`nimyuk.github.io` itself. They rarely change, but if a page ever fails to
+verify, resolve that host again and compare.
+
+**3. Wait for DNS to spread** — usually minutes, occasionally an hour.
+
+**4. On Settings → Pages**, enter `leofoundhissun.com` under **Custom
+domain** and save. GitHub writes the `CNAME` file into this repository for
+you; nothing needs committing by hand.
+
+**5. Tick Enforce HTTPS** once the certificate provisions, which can take up
+to an hour and is greyed out until DNS checks pass.
+
+Afterwards the old `nimyuk.github.io/LeoFoundHisSun/` address redirects to the
+new domain, so links already sent keep working — as long as this repository is
+never renamed.
+
+One thing in the site needs changing at that point: five pages hardcode
+`https://nimyuk.github.io/LeoFoundHisSun/assets/img/share.jpg` as the
+`og:image`, the thumbnail shown when the link is texted. Those should become
+`https://leofoundhissun.com/assets/img/share.jpg`.
 
 ### Other hosts
 
