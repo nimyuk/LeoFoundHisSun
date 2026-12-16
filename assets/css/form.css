@@ -56,7 +56,7 @@
 .essentials__names .amp { color: var(--accent); font-style: italic; }
 
 .essentials__row { margin: 0 0 1.6rem; }
-.essentials__icon { display: block; color: var(--sage); margin: 0 auto 0.6rem; }
+.essentials__icon { display: block; color: var(--accent); margin: 0 auto 0.6rem; }
 .essentials__icon svg { width: 20px; height: 20px; display: block; margin-inline: auto; }
 
 .essentials__primary {
